@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pied Piper</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb-one"></div>
+  <div class="bg-orb bg-orb-two"></div>
+
+  <main class="app-shell">
+    <section class="hero">
+      <p class="eyebrow">ML Instrument Cover</p>
+      <h1>Pied Piper Studio</h1>
+      <p class="subtitle">Pick a source, choose an instrument, and generate a recognizable cover from melody transcription.</p>
+    </section>
+
+    <section class="panel">
+      <form id="cover-form" class="form-grid">
+        <div class="source-switch" role="tablist" aria-label="Audio source">
+          <button type="button" id="source-file-tab" class="source-tab active" data-source="file" role="tab" aria-selected="true">Upload File</button>
+          <button type="button" id="source-youtube-tab" class="source-tab" data-source="youtube" role="tab" aria-selected="false">YouTube Link</button>
+        </div>
+
+        <section id="source-file-panel" class="source-panel active" data-source-panel="file">
+          <p class="field-label">Audio file</p>
+          <label class="upload-box" for="audio">
+            <span class="upload-title">Drop audio here or choose from device</span>
+            <span id="audio-filename" class="upload-subtitle">No file selected</span>
+          </label>
+          <input type="file" id="audio" name="file" accept="audio/*" />
+        </section>
+
+        <section id="source-youtube-panel" class="source-panel" data-source-panel="youtube" hidden>
+          <label class="field">
+            <span class="field-label">YouTube URL</span>
+            <input type="url" id="youtube-url" name="youtube_url" placeholder="https://www.youtube.com/watch?v=..." />
+          </label>
+        </section>
+
+        <label class="field">
+          <span class="field-label">Target instrument</span>
+          <select id="instrument" name="instrument" required>
+            <option value="piano">Piano</option>
+            <option value="pianica">Pianica</option>
+            <option value="guitar">Guitar</option>
+            <option value="harp">Harp</option>
+            <option value="harmonica">Harmonica</option>
+            <option value="violin">Violin</option>
+          </select>
+        </label>
+
+        <button type="submit" class="generate-btn">Generate Cover</button>
+      </form>
+
+      <p id="status" class="status" aria-live="polite"></p>
+
+      <section id="result" class="result hidden" hidden>
+        <h2>Result</h2>
+        <p id="meta" class="meta"></p>
+        <audio id="player" controls></audio>
+        <a id="download-link" href="#" download>Download output</a>
+      </section>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
