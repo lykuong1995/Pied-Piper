@@ -1,5 +1,7 @@
-# Pied-Piper
 
+<img width="1089" height="697" alt="Screenshot 2026-02-25 at 2 57 36 in the afternoon" src="https://github.com/user-attachments/assets/6db4cbc4-1346-4e80-8676-9eacc989f1ba" />
+
+# Pied-Piper
 Web MVP for one focused workflow:
 
 `Input audio -> Basic Pitch transcription (MIDI) -> SF2 instrument render -> output audio`
